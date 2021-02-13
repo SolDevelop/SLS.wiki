@@ -5,5 +5,8 @@ Login system
 > ——————————-——————————-
 # Example Code:
 > <?php
-$UM = $_POST['Usernameinputnamehere']; $PW = $_POST['Passwordinputnamehere']; $EM = $_POST['Emailinputnamehere']; $DM = "sqlite"; $DMF = "database.db"; $TN = "the table name here"; unit($UM, $PW, $EM, $DM, $DMF, $TN); // after that it should do it the trick with setting the cookie for user called UID
->> ?>
+require "S&LS.php"
+$UM = $_POST['Usernameinputnamehere']; $PW = $_POST['Passwordinputnamehere']; $EM = $_POST['Emailinputnamehere']; $DM = "sqlite"; $DMF = "database.db"; $TN = "the table name here";
+$task = new Unit();
+$task->signup($UM, $PW, $EM, $DM, $DMF, $TN);
+// it returns in task->state and it // give cookie names UID
